@@ -2,7 +2,7 @@
 
 This repository contains the foundational machine learning pipeline for a time-variant portfolio rebalancing system. 
 
-Currently in **Phase 1 (MVP)**, the project establishes a robust data ingestion, feature engineering, and evaluation framework for US equities. It utilizes tree-based models (XGBoost) to predict daily directional price movements based on technical indicators. This baseline serves as the benchmark for future integration of Natural Language Processing (NLP) text features, advanced Time Series Foundation Models (xLSTM, N-BEATS), and Reinforcement Learning (RL) allocation agents.
+The project establishes a robust data ingestion, feature engineering, and evaluation framework for US equities. It utilizes tree-based models (XGBoost) to predict daily directional price movements based on technical indicators, then extends to NLP tone features (GDELT) and RL-based allocation experiments (Q-Learning, SARSA, DQN, A2C). Walk-forward evaluation is used throughout to keep results out-of-sample.
 
 ## 🏗️ Project Architecture
 
@@ -18,7 +18,10 @@ trading_system/
 │   └── saved_models/        # Serialized model weights (.pkl, .pt)
 │
 ├── notebooks/               # Jupyter notebooks for EDA and prototyping
-│   └── phase1_baseline.ipynb # Phase 1 scratchpad
+│   ├── phase1_baseline.ipynb # Phase 1 baseline + walk-forward
+│   ├── phase1_feature_expansion.ipynb # Phase 1 extended technical features
+│   ├── phase2_nlp_gdelt.ipynb # Phase 2 NLP tone features (GDELT)
+│   └── phase4_rl_portfolio.ipynb # Phase 4 RL agents + NLP state
 │
 ├── src/                     # Core Reusable Library (Your "Lego Blocks")
 │   ├── __init__.py
